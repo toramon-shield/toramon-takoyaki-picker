@@ -1,0 +1,30 @@
+[project]
+name = "toramon-takoyaki-picker"
+version = "0.2.0"
+description = "Find code-switched text (Hangul, Chinese-only characters, other scripts) in Japanese LLM output and flip it back to Japanese."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "toramon" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+decoder = ["aiohttp"]
+phrases = ["opencc"]
+tools = ["transformers"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["takoyaki_picker"]
+
+[tool.setuptools.package-data]
+takoyaki_picker = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"

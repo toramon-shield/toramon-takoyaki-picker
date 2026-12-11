@@ -1,0 +1,5 @@
+Toramon Takoyaki Picker
+Copyright 2026 toramon
+
+This product includes a character table (takoyaki_picker/data/han_to_ja.json) derived from the conversion
+dictionaries of OpenCC (https://github.com/BYVoid/OpenCC), licensed under the Apache License 2.0.

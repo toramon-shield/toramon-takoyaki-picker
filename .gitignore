@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.idea/
+.vscode/
+.DS_Store
+# built per model / locally (see tools/)
+vocab_table*.json
+*.gbnf
