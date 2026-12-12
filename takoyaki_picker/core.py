@@ -14,7 +14,7 @@ import json, re, unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .charclass import is_bopomofo, is_hangul, is_han as _is_han, is_jis2004 as _jis
+from .charclass import is_bopomofo, is_cp932_only as _cp932, is_hangul, is_han as _is_han, is_jis2004 as _jis
 
 _D = Path(__file__).resolve().parent
 H2J: dict = json.loads((_D / "data" / "han_to_ja.json").read_text(encoding="utf-8"))
@@ -36,7 +36,9 @@ def kind(ch: str) -> str | None:
     if is_bopomofo(ch):
         return "other"
     if _is_han(ch):
-        return None if _jis(ch) else "han"
+        if _jis(ch) or (ch not in H2J and _cp932(ch)):   # name kanji such as U+9AD9 are Japanese
+            return None
+        return "han"
     if ch == "\ufffd" or _OTHER.match(ch):
         return "other"
     return None

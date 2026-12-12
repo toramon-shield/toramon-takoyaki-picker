@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # run from a checkout without installing
-from takoyaki_picker.charclass import OTHER_SCRIPTS, is_bopomofo, is_han, is_hangul, is_jis2004, script_of  # noqa: E402
+from takoyaki_picker.charclass import OTHER_SCRIPTS, is_bopomofo, is_cp932_only, is_han, is_hangul, is_jis2004, script_of
+from takoyaki_picker.core import H2J  # noqa: E402
 from takoyaki_picker.core import kind  # noqa: E402
 
 
@@ -20,7 +21,7 @@ def forbidden(cp: int) -> bool:
     if is_hangul(ch) or is_bopomofo(ch):
         return True
     if is_han(ch, compat=True):
-        return not is_jis2004(ch)
+        return not is_jis2004(ch) and not (ch not in H2J and is_cp932_only(ch))
     if script_of(ch) in OTHER_SCRIPTS:
         return True
     return ch != "\ufffd" and kind(ch) is not None       # never narrower than the picker's own detector

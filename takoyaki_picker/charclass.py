@@ -27,6 +27,18 @@ def is_jis2004(ch: str) -> bool:
         return False
 
 
+def is_cp932_only(ch: str) -> bool:
+    """True for kanji outside JIS X 0213 that CP932 still has (NEC/IBM extension kanji used in Japanese names,
+    such as U+9AD9 and U+FA11)."""
+    if is_jis2004(ch):
+        return False
+    try:
+        ch.encode("cp932")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
 def is_hangul(ch: str) -> bool:
     o = ord(ch)
     return (0xAC00 <= o <= 0xD7AF or 0x1100 <= o <= 0x11FF or 0x3130 <= o <= 0x318F or 0xA960 <= o <= 0xA97F

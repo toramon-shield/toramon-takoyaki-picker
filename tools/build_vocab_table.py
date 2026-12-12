@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # run from a checkout without installing
-from takoyaki_picker.charclass import OTHER_SCRIPTS, is_bopomofo, is_han, is_hangul, is_jis2004, script_of  # noqa: E402
+from takoyaki_picker.charclass import OTHER_SCRIPTS, is_bopomofo, is_cp932_only, is_han, is_hangul, is_jis2004, script_of  # noqa: E402
 from takoyaki_picker.core import H2J, kind  # noqa: E402
 
 
@@ -88,7 +88,7 @@ def has_fragment(b: bytes) -> bool:
 def classify(b: bytes, lexicon=frozenset()):
     """'A' (uncorrectable character) | 'AC' (correctable Han only) | 'B' (byte fragment) | 'C' (zh word) | None"""
     s = b.decode("utf-8", "ignore")
-    chinese_only = [c for c in s if is_han(c, compat=True) and not is_jis2004(c)]
+    chinese_only = [c for c in s if is_han(c, compat=True) and not is_jis2004(c) and not (c not in H2J and is_cp932_only(c))]
     if any(is_hangul(c) or is_bopomofo(c) or (ord(c) > 0x2FF and script_of(c) in OTHER_SCRIPTS)
            or (c != "\ufffd" and kind(c) == "other") for c in s) \
             or any(c not in H2J for c in chinese_only):

@@ -131,3 +131,10 @@ def test_data_files():
     assert table == core.H2J and len(table) > 2000 and table["经"] == "経"
     assert all(len(k) == 1 and len(v) == 1 for k, v in table.items())
     assert ambiguous and set(ambiguous) <= set(table)
+
+
+def test_cp932_name_kanji_are_japanese():
+    from takoyaki_picker import core
+    assert core.detect("\u9ad9島屋と宮\ufa11さんに会った。") == []
+    assert core.kind("\u9ad9") is None and core.kind("\ufa11") is None
+    assert core.kind("\u952e") == "han"      # simplified-only character is still flagged
